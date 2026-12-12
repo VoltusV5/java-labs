@@ -1,0 +1,25 @@
+{
+  "machines": [
+    {
+      "id": 1,
+      "type": "DripCoffeeMaker",
+      "manufacturer": "Philips",
+      "model": "Daily (пример)",
+      "water": 800,
+      "groundCoffee": 100
+    },
+    {
+      "id": 2,
+      "type": "LatteMachine",
+      "water": 1000,
+      "milk": 400,
+      "capsules": 5
+    },
+    {
+      "id": 3,
+      "type": "GrinderCoffeeMachine",
+      "water": 1200,
+      "beans": 200
+    }
+  ]
+}

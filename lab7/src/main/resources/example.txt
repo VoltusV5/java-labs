@@ -1,0 +1,13 @@
+DripCoffeeMaker {
+    Manufacturer: Philips;
+    Model: Daily;
+    WaterCapacity: 1200;
+    Strength: 2;
+}
+
+LatteMachine {
+    Manufacturer: DeLonghi;
+    Model: Latte;
+    WaterCapacity: 1800;
+    MilkTemperature: 60;
+}
