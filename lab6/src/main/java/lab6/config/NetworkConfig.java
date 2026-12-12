@@ -39,6 +39,8 @@ public record NetworkConfig(InetSocketAddress address) {
         if (port < 1 || port > 65535) {
             throw new IllegalArgumentException("server.port должен быть от 1 до 65535.");
         }
-        return new NetworkConfig(new InetSocketAddress(InetAddress.getByName(host), port));
+        InetAddress ip = InetAddress.getByName(host);
+        InetSocketAddress address = new InetSocketAddress(ip, port);
+        return new NetworkConfig(address);
     }
 }

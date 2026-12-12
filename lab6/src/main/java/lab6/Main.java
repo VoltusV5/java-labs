@@ -37,7 +37,7 @@ public final class Main {
         }
         try {
             NetworkConfig config = NetworkConfig.load(Path.of("Application.properties"));
-            runServer(config, view);
+            runServer(config);
             return 0;
         } catch (IOException | IllegalArgumentException | SecurityException e) {
             view.error("Не удалось запустить сервер: " + e.getMessage());
@@ -58,7 +58,10 @@ public final class Main {
             }
             var repository = new JsonMachineRepository(directory);
             repository.initialize();
-            new TcpServer(new RequestHandler(repository), view).run(config.address());
+
+            RequestHandler handler = new RequestHandler(repository);
+            TcpServer server = new TcpServer(handler, view);
+            server.run(config.address());
         }
     }
 }
